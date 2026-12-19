@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MEDUZZA — Producción de Eventos, Sonido y Luces · Bogotá</title>
-<meta name="description" content="MEDUZZA lleva sonido, luces láser, humo y DJ a tu fiesta en Bogotá: cumpleaños, quince, grados y eventos de empresa. Combos con precio fijo desde $300.000, transporte aparte según la ubicación. La experiencia en vivo, hecha por quienes viven de esto.">
+<meta name="description" content="MEDUZZA lleva sonido, luces láser, humo y DJ a tu fiesta en Bogotá: cumpleaños, quince, grados y eventos de empresa. Combos con precio fijo desde $370.000, transporte aparte según la ubicación. La experiencia en vivo, hecha por quienes viven de esto.">
 <meta property="og:title" content="MEDUZZA — Producción de Eventos, Sonido y Luces">
 <meta property="og:description" content="Sonido, luces y efectos especiales en vivo para eventos y fiestas en Bogotá.">
 <meta property="og:type" content="website">
@@ -32,11 +32,11 @@
     "@type": "OfferCatalog",
     "name": "Combos de sonido, luces y DJ",
     "itemListElement": [
-      { "@type": "Offer", "name": "Combo Basic", "description": "Sonido, DJ y luz audiorrítmica · 4 horas ($450.000 por 6 horas)", "price": "300000", "priceCurrency": "COP" },
-      { "@type": "Offer", "name": "Combo Party", "description": "Sonido, DJ, láser y humo · 4 horas", "price": "350000", "priceCurrency": "COP" },
-      { "@type": "Offer", "name": "Combo VIP", "description": "Sonido, DJ, láser, luces y maestro de ceremonias · por evento", "price": "550000", "priceCurrency": "COP" },
-      { "@type": "Offer", "name": "Combo Ultra", "description": "Sonido, DJ, arco de luces, láser, humo y estrober · por evento", "price": "650000", "priceCurrency": "COP" },
-      { "@type": "Offer", "name": "Combo Deluxe", "description": "Producción completa con fotografía incluida · por evento", "price": "1000000", "priceCurrency": "COP" }
+      { "@type": "Offer", "name": "Combo Basic", "description": "Sonido, DJ y luz audiorrítmica · 4 horas ($520.000 por 6 horas)", "price": "370000", "priceCurrency": "COP" },
+      { "@type": "Offer", "name": "Combo Party", "description": "Sonido, DJ, láser y humo · 4 horas", "price": "420000", "priceCurrency": "COP" },
+      { "@type": "Offer", "name": "Combo VIP", "description": "Sonido, DJ, láser, luces y maestro de ceremonias · por evento", "price": "620000", "priceCurrency": "COP" },
+      { "@type": "Offer", "name": "Combo Ultra", "description": "Sonido, DJ, arco de luces, láser, humo y estrober · por evento", "price": "720000", "priceCurrency": "COP" },
+      { "@type": "Offer", "name": "Combo Deluxe", "description": "Producción completa con fotografía incluida · por evento", "price": "1070000", "priceCurrency": "COP" }
     ]
   },
   "address": {
@@ -49,7 +49,7 @@
     "name": "Bogotá"
   },
   "sameAs": ["https://www.instagram.com/meduzza.prod"],
-  "priceRange": "COP 300.000 - 1.000.000"
+  "priceRange": "COP 370.000 - 1.070.000"
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -700,6 +700,17 @@
     .grain{ mix-blend-mode: normal; opacity: 0.035; }
     header.solid{ backdrop-filter: none; background: var(--black); }
   }
+
+  /* ---------- modo navideno ---------- */
+  .xmas-btn{ background:none; border:1px solid var(--line); color:var(--paper); font:600 0.88rem 'Barlow Condensed',sans-serif; text-transform:uppercase; letter-spacing:.08em; padding:9px 12px; cursor:pointer; white-space:nowrap; }
+  .xmas-btn[aria-pressed="true"]{ background:#8f1620; border-color:#ffd166; color:#fff6e3; }
+  @media (max-width:520px){ .xmas-btn span{ display:none; } }
+  html.navidad{ --black:#0b2a1c; --panel:#0f3324; --panel-2:#133d2b; --line:#7d6a35; --paper:#fff6e3; --paper-dim:#eadfc4; --paper-faint:#d9b96a; --magenta:#d62839; --cyan:#ffd166; --blue:#1f8a4c; --red:#d62839; --amber:#ffd166; }
+  html.navidad header{ background:rgba(11,42,28,0.94); }
+  html.navidad .mobile-menu{ background:rgba(11,42,28,0.98); }
+  html.navidad .hero-tint{ background:radial-gradient(120% 60% at 15% 100%, rgba(31,138,76,.5), transparent 55%), radial-gradient(90% 55% at 100% 0%, rgba(214,40,57,.45), transparent 55%); }
+  html.navidad .hero-logo-wrap::before{ background:conic-gradient(rgba(214,40,57,.95), rgba(255,209,102,.4), rgba(214,40,57,.85), rgba(255,209,102,.35), rgba(214,40,57,.9), rgba(255,209,102,.5), rgba(214,40,57,.95)); }
+  html.navidad .ticket:hover{ box-shadow:0 18px 44px rgba(255,209,102,0.18); }
 </style>
 </head>
 <body>
@@ -720,6 +731,7 @@
       </ul>
     </nav>
     <div class="nav-right">
+      <button type="button" class="xmas-btn" id="xmasBtn" aria-pressed="false" aria-label="Modo navideño">🎄 <span>Navidad</span></button>
       <a href="#contacto" class="nav-cta">Cotizar</a>
       <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
         <span></span><span></span><span></span>
@@ -827,7 +839,7 @@
           <span class="ticket-eyebrow">Combo</span>
           <h3 class="display">Basic</h3>
           <span class="ticket-tag">Fiestas y reuniones sencillas · 4 o 6 horas</span>
-          <div class="ticket-price"><b>$300.000</b><span>4 horas</span><span class="ticket-price-alt"><b>$450.000</b> 6 horas</span></div>
+          <div class="ticket-price"><b>$370.000</b><span>4 horas</span><span class="ticket-price-alt"><b>$520.000</b> 6 horas</span></div>
           <div class="ticket-group">Sonido</div>
           <ul>
             <li>Cabina activa de 600W (RMS)</li>
@@ -850,7 +862,7 @@
           <span class="ticket-eyebrow">Combo</span>
           <h3 class="display">Party</h3>
           <span class="ticket-tag">Fiestas en casa con láser y humo · 4 horas</span>
-          <div class="ticket-price"><b>$350.000</b><span>4 horas</span></div>
+          <div class="ticket-price"><b>$420.000</b><span>4 horas</span></div>
           <div class="ticket-group">Sonido</div>
           <ul>
             <li>Cabina activa de 600W (RMS)</li>
@@ -875,7 +887,7 @@
           <span class="ticket-eyebrow">Combo</span>
           <h3 class="display">VIP</h3>
           <span class="ticket-tag">Corporativos y celebraciones · 1 a 6 horas</span>
-          <div class="ticket-price"><b>$550.000</b><span>por evento</span></div>
+          <div class="ticket-price"><b>$620.000</b><span>por evento</span></div>
           <div class="ticket-group">Sonido</div>
           <ul>
             <li>Cabina activa de 600W (RMS)</li>
@@ -899,7 +911,7 @@
           <span class="ticket-eyebrow">Combo</span>
           <h3 class="display">Ultra</h3>
           <span class="ticket-tag">Fiestas grandes y corporativos · 1 a 6 horas</span>
-          <div class="ticket-price"><b>$650.000</b><span>por evento</span></div>
+          <div class="ticket-price"><b>$720.000</b><span>por evento</span></div>
           <div class="ticket-group">Sonido</div>
           <ul>
             <li>Cabina activa de 600W (RMS)</li>
@@ -925,7 +937,7 @@
           <span class="ticket-eyebrow">Combo</span>
           <h3 class="display">Deluxe</h3>
           <span class="ticket-tag">Grandes producciones · 1 a 7 horas</span>
-          <div class="ticket-price"><b>$1.000.000</b><span>por evento</span></div>
+          <div class="ticket-price"><b>$1.070.000</b><span>por evento</span></div>
           <div class="ticket-group">Sonido</div>
           <ul>
             <li>Cabina activa de 600W (RMS)</li>
@@ -1026,7 +1038,7 @@
       </div>
       <div class="t-slider reveal" tabindex="0" aria-label="Razones para confiar en Meduzza, desliza para ver más">
         <div class="quote"><span class="quote-mark">4,5 / 5</span><p>Es la calificación que nos han dado los clientes que nos contrataron por Facebook Marketplace. Pronto vas a ver aquí sus reseñas, con su nombre y su permiso.</p><div class="quote-author">Calificación real</div><div class="quote-role">Facebook Marketplace</div></div>
-        <div class="quote"><span class="quote-mark">Precio fijo</span><p>Lo que ves en cada combo es lo que pagas. El transporte se cobra aparte según la ubicación y te lo confirmamos antes de reservar: no hay cobros por sorpresa el día de la fiesta.</p><div class="quote-author">Sin sorpresas</div><div class="quote-role">Combos desde $300.000</div></div>
+        <div class="quote"><span class="quote-mark">Precio fijo</span><p>Lo que ves en cada combo es lo que pagas. El transporte se cobra aparte según la ubicación y te lo confirmamos antes de reservar: no hay cobros por sorpresa el día de la fiesta.</p><div class="quote-author">Sin sorpresas</div><div class="quote-role">Combos desde $370.000</div></div>
         <div class="quote"><span class="quote-mark">$25.000</span><p>Con eso separas tu fecha por Bre-B. Hacemos máximo 3 fiestas por fin de semana, así que conviene separar con tiempo.</p><div class="quote-author">Separa tu fecha</div><div class="quote-role">Pago por Bre-B</div></div>
       </div>
     </div>
@@ -1158,5 +1170,14 @@
   }
 </script>
 
+<script>
+(function(){
+  var r=document.documentElement,b=document.getElementById('xmasBtn'),m=document.querySelector('meta[name="theme-color"]');
+  function set(on){ r.classList.toggle('navidad',on); b.setAttribute('aria-pressed',on); m.content=on?'#0b2a1c':'#050403'; }
+  var s=null; try{ s=localStorage.getItem('navidad'); }catch(e){}
+  set(s==='1');
+  b.addEventListener('click',function(){ var on=!r.classList.contains('navidad'); set(on); try{ localStorage.setItem('navidad',on?'1':'0'); }catch(e){} });
+})();
+</script>
 </body>
 </html>

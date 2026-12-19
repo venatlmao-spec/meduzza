@@ -54,7 +54,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Mountains+of+Christmas:wght@700&family=Bebas+Neue&family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --black: #050403;
@@ -705,13 +705,14 @@
   .xmas-btn{ background:none; border:1px solid var(--line); color:var(--paper); font:600 0.88rem 'Barlow Condensed',sans-serif; text-transform:uppercase; letter-spacing:.08em; padding:9px 12px; cursor:pointer; white-space:nowrap; }
   .xmas-btn[aria-pressed="true"]{ background:#8f1620; border-color:#ffd166; color:#fff6e3; }
   @media (max-width:520px){ .xmas-btn span{ display:none; } }
-  html.navidad{ --black:#0b2a1c; --panel:#0f3324; --panel-2:#133d2b; --line:#7d6a35; --paper:#fff6e3; --paper-dim:#eadfc4; --paper-faint:#d9b96a; --magenta:#d62839; --cyan:#ffd166; --blue:#1f8a4c; --red:#d62839; --amber:#ffd166; }
-  html.navidad header{ background:rgba(11,42,28,0.94); }
-  html.navidad .mobile-menu{ background:rgba(11,42,28,0.98); }
-  html.navidad .hero-tint{ background:radial-gradient(120% 60% at 15% 100%, rgba(31,138,76,.5), transparent 55%), radial-gradient(90% 55% at 100% 0%, rgba(214,40,57,.45), transparent 55%); }
-  html.navidad .hero-logo-wrap::before{ background:conic-gradient(rgba(214,40,57,.95), rgba(255,209,102,.4), rgba(214,40,57,.85), rgba(255,209,102,.35), rgba(214,40,57,.9), rgba(255,209,102,.5), rgba(214,40,57,.95)); }
-  html.navidad .ticket:hover{ box-shadow:0 18px 44px rgba(255,209,102,0.18); }
-
+  html.navidad{ --black:#8b0f18; --panel:#a3141f; --panel-2:#b01a25; --line:#e58a90; --paper:#ffffff; --paper-dim:#ffe9e9; --paper-faint:#ffc9cc; --magenta:#ffffff; --cyan:#ffd166; --blue:#ffffff; --red:#ff3b45; --amber:#ffd166; }
+  html.navidad header{ background:rgba(139,15,24,0.95); }
+  html.navidad .mobile-menu{ background:rgba(139,15,24,0.98); }
+  html.navidad .hero-tint{ background:radial-gradient(120% 60% at 15% 100%, rgba(214,30,45,.55), transparent 55%), radial-gradient(90% 55% at 100% 0%, rgba(214,30,45,.5), transparent 55%); }
+  html.navidad .hero-logo-wrap::before{ background:conic-gradient(rgba(214,30,45,.95), rgba(255,255,255,.55), rgba(214,30,45,.85), rgba(255,255,255,.4), rgba(214,30,45,.9), rgba(255,255,255,.55), rgba(214,30,45,.95)); }
+  html.navidad .xmas-btn[aria-pressed="true"]{ background:#fff; border-color:#fff; color:#8b0f18; }
+  html.navidad .ticket{ --black:#ffffff; --line:#e7b4b8; --paper:#8b0f18; --paper-dim:#5c2428; --paper-faint:#99585d; --cyan:#c8101e; --magenta:#c8101e; background:#fff; border-color:#c8101e; color:var(--paper); }
+  html.navidad .ticket:hover{ box-shadow:0 18px 44px rgba(0,0,0,0.3); }
   /* ---------- cuadros de combos: letra grande ---------- */
   .ticket-row{ grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); }
   .ticket h3{ font-family:'Anton',sans-serif; font-size:3.6rem; }
@@ -723,6 +724,9 @@
   .ticket-group{ font-size:1.15rem; }
   .ticket li{ font-size:1.18rem; font-weight:500; color:var(--paper); }
   .ticket-note{ font-size:1.05rem; color:var(--paper-dim); }
+
+  /* ---------- tipografia navidena ---------- */
+  html.navidad h1, html.navidad h2, html.navidad h3, html.navidad .display, html.navidad .ticket h3, html.navidad .brand span{ font-family:'Mountains of Christmas',cursive !important; font-weight:700; }
 </style>
 </head>
 <body>

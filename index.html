@@ -705,6 +705,16 @@
   .xmas-btn{ background:none; border:1px solid var(--line); color:var(--paper); font:600 0.88rem 'Barlow Condensed',sans-serif; text-transform:uppercase; letter-spacing:.08em; padding:9px 12px; cursor:pointer; white-space:nowrap; }
   .xmas-btn[aria-pressed="true"]{ background:#8f1620; border-color:#ffd166; color:#fff6e3; }
   @media (max-width:520px){ .xmas-btn span{ display:none; } }
+  /* tema claro / oscuro (Navidad manda cuando está activa) */
+  .theme-btn{ display:grid; place-items:center; background:none; border:1px solid var(--line); color:var(--paper); padding:6px; cursor:pointer; flex-shrink:0; }
+  .theme-btn svg{ width:clamp(22px,6vw,28px); aspect-ratio:1; }
+  html[data-theme=light]:not(.navidad){ color-scheme:light; --black:#f7f4ef; --panel:#efeae1; --panel-2:#e6e0d5; --line:#d5cdbf; --paper:#1d1a17; --paper-dim:#544d43; --paper-faint:#7a7265; --magenta:#d6005f; --cyan:#007a6c; --amber:#8a5a00; --red:#c8200c; }
+  /* la portada y la barra sobre la foto siguen oscuras */
+  html[data-theme=light]:not(.navidad) .hero, html[data-theme=light]:not(.navidad) header:not(.solid){ --black:#050403; --panel:#0e0c0a; --line:#322c24; --paper:#f2ede1; --paper-dim:#b7ae9d; --paper-faint:#766f60; --magenta:#ff1f7a; --cyan:#14e6cf; color:var(--paper); }
+  html[data-theme=light]:not(.navidad) header.solid{ background:rgba(247,244,239,0.94); }
+  html[data-theme=light]:not(.navidad) .mobile-menu{ background:rgba(247,244,239,0.98); }
+  html[data-theme=light]:not(.navidad) .grain{ opacity:0.03; }
+  html[data-theme=light]:not(.navidad) header.solid .brand img, html[data-theme=light]:not(.navidad) .cta-logo, html[data-theme=light]:not(.navidad) .footer-brand img{ filter:invert(1); }
   html.navidad{ --black:#8b0f18; --panel:#a3141f; --panel-2:#b01a25; --line:#e58a90; --paper:#ffffff; --paper-dim:#ffe9e9; --paper-faint:#ffc9cc; --magenta:#ffffff; --cyan:#ffd166; --blue:#ffffff; --red:#ff3b45; --amber:#ffd166; }
   html.navidad header{ background:rgba(139,15,24,0.95); }
   html.navidad .mobile-menu{ background:rgba(139,15,24,0.98); }
@@ -728,6 +738,7 @@
   /* ---------- tipografia navidena ---------- */
   html.navidad h1, html.navidad h2, html.navidad h3, html.navidad .display, html.navidad .ticket h3, html.navidad .brand span{ font-family:'Mountains of Christmas',cursive !important; font-weight:700; }
 </style>
+<script>(function(){var t;try{t=localStorage.getItem('tema')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')})()</script>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -748,6 +759,7 @@
     </nav>
     <div class="nav-right">
       <button type="button" class="xmas-btn" id="xmasBtn" aria-pressed="false" aria-label="Modo navideño">🎄 <span>Navidad</span></button>
+      <button type="button" class="theme-btn" id="themeBtn" title="Cambiar tema" aria-label="Cambiar tema claro u oscuro"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="var(--black)" stroke="currentColor" stroke-width="4"/><path fill="currentColor" d="M50 2A48 48 0 0 1 50 98A24 24 0 0 1 50 50A24 24 0 0 0 50 2Z"/><circle cx="50" cy="26" r="7" fill="currentColor"/><circle cx="50" cy="74" r="7" fill="var(--black)"/></svg></button>
       <a href="#contacto" class="nav-cta">Cotizar</a>
       <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
         <span></span><span></span><span></span>
@@ -1193,6 +1205,19 @@
   var s=null; try{ s=localStorage.getItem('navidad'); }catch(e){}
   set(s==='1');
   b.addEventListener('click',function(){ var on=!r.classList.contains('navidad'); set(on); try{ localStorage.setItem('navidad',on?'1':'0'); }catch(e){} });
+})();
+</script>
+<script>
+(function(){
+  var r=document.documentElement, mq=matchMedia('(prefers-color-scheme: light)');
+  document.getElementById('themeBtn').addEventListener('click',function(){
+    r.dataset.theme=r.dataset.theme==='light'?'dark':'light';
+    try{ localStorage.setItem('tema',r.dataset.theme); }catch(e){}
+  });
+  mq.addEventListener('change',function(e){
+    r.dataset.theme=e.matches?'light':'dark';
+    try{ localStorage.removeItem('tema'); }catch(err){}
+  });
 })();
 </script>
 </body>

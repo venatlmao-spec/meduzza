@@ -1169,7 +1169,7 @@
   // scroll reveal
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.15 });
+  }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });  // con %, un bloque muy alto (paquetes en celular) nunca aparecía
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
   // carrusel de testimonios
